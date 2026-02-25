@@ -1,0 +1,48 @@
+// Prisma v7 schema — URLs are configured in prisma.config.ts
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  passwordHash  String
+  createdAt     DateTime       @default(now())
+  hostedRooms   Room[]         @relation("HostedRooms")
+  refreshTokens RefreshToken[]
+
+  @@map("users")
+}
+
+model Room {
+  id          String   @id @default(uuid())
+  hostId      String
+  videoId     String
+  isPlaying   Boolean  @default(false)
+  currentTime Float    @default(0)
+  version     Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  host User @relation("HostedRooms", fields: [hostId], references: [id], onDelete: Cascade)
+
+  @@map("rooms")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}

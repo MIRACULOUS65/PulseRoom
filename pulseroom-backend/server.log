@@ -1,0 +1,58 @@
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPrismaModule dependencies initialized[39m[38;5;3m +9ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRedisModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRealtimeModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRoomModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[RealtimeGateway] [39m[32mWebSocket gateway initialized[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mRealtimeGateway subscribed to the "JOIN_ROOM" message[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mRealtimeGateway subscribed to the "PLAY" message[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mRealtimeGateway subscribed to the "PAUSE" message[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mRealtimeGateway subscribed to the "SEEK" message[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mRealtimeGateway subscribed to the "SYNC_CHECK" message[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mRealtimeGateway subscribed to the "CHAT_MESSAGE" message[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHealthController {/health}:[39m[38;5;3m +2ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/health, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mMetricsController {/metrics}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/metrics, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/auth}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/signup, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/login, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/refresh, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/logout, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mRoomController {/rooms}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/rooms, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:26 AM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/rooms/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:27 AM [32m    LOG[39m [38;5;3m[PrismaService] [39m[32mDatabase connected[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:27 AM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +6ms[39m
+🚀 PulseRoom backend running on http://localhost:3000
+[32m[Nest] 49269  - [39m02/26/2026, 3:11:28 AM [32m    LOG[39m [38;5;3m[RedisService] [39m[32mRedis connected[39m
+[31m[Nest] 49269  - [39m02/26/2026, 3:17:01 AM [31m  ERROR[39m [38;5;3m[GlobalExceptionFilter] [39m[31m[81e8ad94-1454-459d-a4cc-d171bddefb89] GET /favicon.ico → 404[39m
+NotFoundException: Cannot GET /favicon.ico
+    at callback (/home/sushovan/Pet_Projects/PulseRoom/pulseroom-backend/node_modules/@nestjs/core/router/routes-resolver.js:77:19)
+    at /home/sushovan/Pet_Projects/PulseRoom/pulseroom-backend/node_modules/@nestjs/core/router/router-proxy.js:9:23
+    at Layer.handleRequest (/home/sushovan/Pet_Projects/PulseRoom/pulseroom-backend/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/home/sushovan/Pet_Projects/PulseRoom/pulseroom-backend/node_modules/router/index.js:342:13)
+    at /home/sushovan/Pet_Projects/PulseRoom/pulseroom-backend/node_modules/router/index.js:297:9
+    at processParams (/home/sushovan/Pet_Projects/PulseRoom/pulseroom-backend/node_modules/router/index.js:582:12)
+    at next (/home/sushovan/Pet_Projects/PulseRoom/pulseroom-backend/node_modules/router/index.js:291:5)
+    at CorrelationIdMiddleware.use (/home/sushovan/Pet_Projects/PulseRoom/pulseroom-backend/dist/common/middleware/correlation-id.middleware.js:17:9)
+    at /home/sushovan/Pet_Projects/PulseRoom/pulseroom-backend/node_modules/@nestjs/core/router/router-proxy.js:9:23
+    at Layer.handleRequest (/home/sushovan/Pet_Projects/PulseRoom/pulseroom-backend/node_modules/router/lib/layer.js:152:17)
+[32m[Nest] 49269  - [39m02/26/2026, 3:19:51 AM [32m    LOG[39m [38;5;3m[AuthService] [39m[32mUser registered: sushovan1908@gmail.com[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:19:52 AM [32m    LOG[39m [38;5;3m[AuthService] [39m[32mUser logged in: sushovan1908@gmail.com[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:20:18 AM [32m    LOG[39m [38;5;3m[RoomService] [39m[32mRoom created: 08684427-b03d-4684-87e9-16c211a7e1de by user: d78cef83-ac42-43f4-8687-28021cd363c3[39m
+[33m[Nest] 49269  - [39m02/26/2026, 3:20:19 AM [33m   WARN[39m [38;5;3m[RealtimeGateway] [39m[33mUnauthorized WS connection attempt: GeFnROXzU43RynwXAAAB[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:20:25 AM [32m    LOG[39m [38;5;3m[AuthService] [39m[32mUser logged in: sushovan1908@gmail.com[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:20:32 AM [32m    LOG[39m [38;5;3m[AuthService] [39m[32mUser logged in: sushovan1908@gmail.com[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:20:36 AM [32m    LOG[39m [38;5;3m[RoomService] [39m[32mRoom created: 7736ece6-5c97-4edf-addc-a63addb79ba0 by user: d78cef83-ac42-43f4-8687-28021cd363c3[39m
+[33m[Nest] 49269  - [39m02/26/2026, 3:20:36 AM [33m   WARN[39m [38;5;3m[RealtimeGateway] [39m[33mUnauthorized WS connection attempt: Q5iDIZQrG9Hql5zxAAAD[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:22:21 AM [32m    LOG[39m [38;5;3m[RedisService] [39m[32mRedis disconnected[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:22:21 AM [32m    LOG[39m [38;5;3m[PrismaService] [39m[32mDatabase disconnected[39m
+[32m[Nest] 49269  - [39m02/26/2026, 3:22:21 AM [32m    LOG[39m [38;5;3m[AppModule] [39m[32mApplication shutting down (signal: SIGTERM)[39m
