@@ -58,35 +58,39 @@ export default function RoomPage() {
     }
   }, []);
 
-  // BUG FIX #2: Create player with sound (controls: 1 adds mute/volume UI for the user)
-  // The key fix: start muted to satisfy browser autoplay policy, then let user unmute
+  // Create the YouTube player. Guards against calling seekTo before onReady fires.
   const initPlayer = useCallback((vid: string, startTime = 0, autoplay = false) => {
     if (typeof window === 'undefined' || !window.YT?.Player) return;
+
     if (playerRef.current) {
-      // Player already exists, just seek
-      playerRef.current.seekTo(startTime, true);
+      // Player object exists — but only call seekTo if onReady has already fired.
+      // If not ready yet, store as a pending action so onReady picks it up.
+      if (playerReady.current) {
+        playerRef.current.seekTo(startTime, true);
+        if (autoplay) playerRef.current.playVideo();
+      } else {
+        // Queue it — onReady will execute this once the player is truly ready
+        pendingAction.current = { type: autoplay ? 'PLAY' : 'SEEK', timestamp: startTime };
+      }
       return;
     }
 
     playerRef.current = new window.YT.Player('yt-player', {
       videoId: vid,
-      // BUG FIX #2: controls: 1 allows native mute button; autoplay muted to pass browser policy
       playerVars: {
         controls: 1,
         modestbranding: 1,
         rel: 0,
         start: Math.floor(startTime),
-        mute: 1,           // Start muted (browser policy for autoplay)
+        mute: 1,        // Start muted — browser autoplay policy requires this
         autoplay: autoplay ? 1 : 0,
       },
       events: {
         onReady: (event: any) => {
           playerReady.current = true;
           event.target.seekTo(startTime, true);
-          if (autoplay) {
-            event.target.playVideo();
-          }
-          // Execute any pending action that arrived before player was ready
+          if (autoplay) event.target.playVideo();
+          // Execute any action that arrived before player was ready
           if (pendingAction.current) {
             const { type, timestamp } = pendingAction.current;
             pendingAction.current = null;
@@ -96,7 +100,6 @@ export default function RoomPage() {
           }
         },
         onStateChange: (event: any) => {
-          // YT.PlayerState.PLAYING = 1, PAUSED = 2
           if (event.data === 1) setMuted(event.target.isMuted());
         },
       },
