@@ -1,358 +1,104 @@
-🧠 Project: SyncTube — Real-Time Watch Platform
-1️⃣ High-Level System Architecture
-Client (Next.js - TypeScript)
-        |
-        | HTTPS + WebSocket
-        ↓
-NestJS Backend (Render)
- ├── REST API
- ├── WebSocket Gateway
- ├── Auth Module
- ├── Room Module
- ├── Realtime Module
- └── Metrics Module
-        |
-        ├── PostgreSQL (Supabase)
-        └── Redis (Upstash)
-Deployed on:
-
-Vercel (Frontend)
-
-Render (Backend)
-
-Supabase (Postgres)
-
-Upstash (Redis)
-
-Backend framework:
-
-NestJS
-
-2️⃣ Tech Stack (Finalized)
-Frontend
-Next.js (App Router)
-
-TypeScript
-
-TailwindCSS
-
-Zustand (state)
-
-Socket.io-client
-
-YouTube IFrame API
-
-Backend
-NestJS
-
-Prisma ORM
-
-PostgreSQL
-
-Redis
-
-JWT (Access + Refresh)
-
-Argon2
-
-Winston logging
-
-3️⃣ Detailed Workflow
-🔐 A. Authentication Flow
-Signup
-User submits email + password
-
-Backend:
-
-Hash password with Argon2
-
-Store in PostgreSQL
-
-Generate:
-
-Access Token (15 min)
-
-Refresh Token (7 days)
-
-Refresh token stored in DB
-
-Sent as HttpOnly cookie
-
-Login
-Verify password
-
-Issue new access + refresh tokens
-
-Attach correlation ID to request
-
-Security additions:
-
-Rate limit login attempts (Redis)
-
-Secure cookies
-
-Strict CORS
-
-🏠 B. Room Creation Workflow
-Step 1 — User Pastes YouTube Link
-Frontend extracts:
-
-https://youtube.com/watch?v=VIDEO_ID
-Backend receives:
-
-POST /rooms
-Step 2 — Backend Actions
-Validate JWT
-
-Extract videoId
-
-Create Room record:
-
-{
-  id: uuid,
-  hostId: userId,
-  videoId,
-  isPlaying: false,
-  currentTime: 0,
-  version: 0
-}
-Cache room in Redis
-
-Return room URL
-
-🔌 C. Join Room (WebSocket Connection)
-Client connects to WebSocket
-
-Sends:
-
-JOIN_ROOM { roomId }
-Backend:
-
-Validates JWT
-
-Adds socket to room
-
-Stores active participant in Redis
-
-Sends current canonical state
-
-Client syncs immediately.
-
-🎬 D. Playback Sync Workflow (Core Engineering)
-PLAY Event
-Host presses Play.
-
-Client sends:
-
-{
-  type: "PLAY",
-  timestamp: 124.3,
-  version: 4
-}
-
-Backend Flow
-Verify sender is host
-
-Acquire Redis distributed lock
-
-Increment version
-
-Update:
-
-PostgreSQL
-
-Redis cache
-
-Publish event via Redis Pub/Sub
-
-Broadcast to room
-
-All clients receive identical event.
-
-⏱ E. Drift Correction Workflow
-Every 10 seconds:
-
-Client sends:
-
-SYNC_CHECK { currentTime }
-Backend:
-
-Compare with canonical room time
-
-If drift > 0.7 sec:
-
-Emit correction event
-
-Prevents long-term desync.
-
-💬 F. Chat Workflow
-Client:
-
-CHAT_MESSAGE { text }
-Backend:
-
-Rate limit using Redis token bucket
-
-Store message optionally
-
-Broadcast to room
-
-🔁 G. Host Transfer Logic
-If host disconnects:
-
-Redis detects active participants
-
-First participant becomes new host
-
-Emit:
-
-HOST_TRANSFER
-Prevents room collapse.
-
-4️⃣ Database Architecture (PostgreSQL)
-Users
-id (uuid)
-
-email
-
-password_hash
-
-created_at
-
-Rooms
-id
-
-host_id
-
-video_id
-
-is_playing
-
-current_time
-
-version
-
-created_at
-
-Participants
-room_id
-
-user_id
-
-joined_at
-
-Relational integrity enforced.
-
-5️⃣ Redis Architecture (Important)
-Using:
-Upstash
-
-Redis used for:
-
-1. Pub/Sub
-WebSocket scaling simulation.
-
-2. Caching
-room:{roomId}
-3. Rate Limiting
-rate:userId
-4. Distributed Lock
-lock:roomId
-Even with one backend instance,
-system is horizontally scalable by design.
-
-6️⃣ Failure Handling Strategy
-Backend crash
-Redis still holds room state
-
-Clients reconnect
-
-Rehydrate from DB
-
-Render cold start
-Room state persisted in DB
-
-Sync after restart
-
-User reconnect
-Client auto-rejoins room
-
-Fetch latest state
-
-7️⃣ Observability Layer
-Add:
-
-Correlation ID middleware
-
-Structured logs (Winston)
-
-Metrics endpoint:
-
-/metrics
-Track:
-
-Active rooms
-
-Active sockets
-
-Events per minute
-
-Drift corrections
-
-Add:
-
-/health
-Check DB + Redis connectivity.
-
-8️⃣ Scalability Strategy (Future Ready)
-If traffic increases:
-
-Add second backend instance
-
-Use Redis adapter for Socket.io
-
-Add load balancer
-
-Move from Render to AWS
-
-Migration path is clean.
-
-Cloud upgrade path:
-Amazon Web Services
-
-9️⃣ Security Considerations
-JWT verification on WebSocket handshake
-
-Role-based event validation
-
-Strict CORS policy
-
-Secure cookies
-
-Input validation via DTOs
-
-Rate limiting via Redis
-
-🔟 Final Architecture Summary
-This system is:
-
-Event-driven
-
-State-synchronized
-
-Redis-backed
-
-Version-controlled
-
-Horizontally scalable by design
-
-Free-hosted
-
-Production-structured
-
-🎯 What You Built (Interview Version)
-You built:
-
-A real-time, event-driven distributed synchronization system using WebSockets, Redis Pub/Sub, and PostgreSQL, deployed on free-tier cloud infrastructure with horizontal scalability support.
-
-That’s backend engineering.
+# PulseRoom — Architecture
+
+> **Frontend:** https://pulse-room-gold.vercel.app
+> **Backend:** https://pulseroom-0lny.onrender.com | **Health:** https://pulseroom-0lny.onrender.com/health
+
+## System Architecture
+
+```
+Browser (Next.js 16 — Vercel)
+    │
+    ├── HTTP (Axios + HttpOnly cookies)
+    │       └── REST API (NestJS — Render)
+    │               ├── /auth/*      → Argon2, JWT, Prisma
+    │               ├── /rooms/*     → Room CRUD, Redis cache
+    │               └── /health /metrics
+    │
+    └── WebSocket (Socket.io-client)
+            └── WS Gateway (NestJS — Render)
+                    ├── JWT handshake validation
+                    ├── JOIN_ROOM / PLAY / PAUSE / SEEK
+                    ├── SYNC_CHECK (drift correction)
+                    └── CHAT_MESSAGE (rate limited)
+                            │
+                    ┌───────┴────────┐
+                    │                │
+              PostgreSQL          Redis (Upstash)
+              (Supabase)          ├── Room state cache
+              ├── users           ├── Distributed lock
+              ├── rooms           ├── Rate limiting
+              └── refresh_tokens  └── Pub/Sub (scaling)
+```
+
+## Module Breakdown
+
+### Backend (`pulseroom-backend/src/`)
+
+| Module | Responsibility |
+|---|---|
+| `auth/` | Signup, login, logout, refresh. JWT strategy, Argon2 hashing |
+| `room/` | Room creation, YouTube URL parsing, Redis cache |
+| `realtime/` | Socket.io gateway, sync engine, drift detection, host transfer |
+| `users/` | User module (extendable for profiles) |
+| `infra/prisma/` | Singleton Prisma client with graceful disconnect |
+| `infra/redis/` | ioredis wrapper — get/set/del, rate limiting, pub/sub, locks |
+| `common/guards/` | `JwtAuthGuard` (REST) |
+| `common/filters/` | Global exception filter with correlation ID |
+| `common/middleware/` | Correlation ID injection per request |
+| `health/` | `/health` — checks DB + Redis connectivity |
+| `metrics/` | `/metrics` — live telemetry |
+
+### Frontend (`pulseroom-frontend/src/`)
+
+| Directory | Responsibility |
+|---|---|
+| `app/` | Next.js App Router pages (`/`, `/login`, `/signup`, `/room/[roomId]`) |
+| `components/AuthProvider` | Restores session silently on app boot via cookie |
+| `stores/authStore` | Zustand — user, accessToken, login/signup/logout actions |
+| `stores/roomStore` | Zustand — videoId, participants, chat messages, playback state |
+| `lib/api` | Axios instance with auto-refresh interceptor (skips `/auth/refresh` itself) |
+
+## Auth Flow
+
+```
+1. POST /auth/login → server sets HttpOnly cookies (access_token + refresh_token)
+2. All API calls send cookies automatically (withCredentials: true)
+3. On 401 (any route except /auth/refresh) → Axios interceptor →
+       POST /auth/refresh → rotate tokens → retry original request
+4. On app boot → AuthProvider → POST /auth/refresh → restore Zustand state
+5. JWT strategy reads from: cookie access_token OR Authorization: Bearer header
+```
+
+## Room + Sync Flow
+
+```
+1. POST /rooms { youtubeUrl } → server extracts videoId → creates Room in DB + Redis
+2. Client navigates to /room/:id → GET /rooms/:id → loads initial state
+3. Client connects WebSocket (auth: { token: accessToken })
+4. Gateway validates JWT → adds socket to room channel
+5. Gateway emits ROOM_STATE → client initializes YouTube IFrame player
+6. Host presses Play → emits PLAY { timestamp, version }
+7. Gateway: validates host, acquires Redis lock, increments version
+8. Gateway: broadcasts PLAYBACK_EVENT to all in room
+9. Participants: receive event → seekTo + playVideo
+10. Every 10s: clients emit SYNC_CHECK { currentTime }
+11. Gateway: compare with canonical state → if drift > 0.7s → emit CORRECTION
+```
+
+## Deployment
+
+| Service | Platform | URL |
+|---|---|---|
+| Frontend | Vercel | https://pulse-room-gold.vercel.app |
+| Backend | Render (Free) | https://pulseroom-0lny.onrender.com |
+| Database | Supabase (Free) | PostgreSQL — ap-south-1 |
+| Redis | Upstash (Free) | helped-garfish-57225 |
+
+### Render Build Config
+- **Build Command:** `npm install --include=dev && npm run build`
+- **Start Command:** `npm run start:prod`
+- **postinstall:** `prisma generate` (auto runs after install)
+
+### Vercel Build Config
+- **Root Directory:** `pulseroom-frontend`
+- **Framework:** Next.js (auto-detected)

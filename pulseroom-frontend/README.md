@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PulseRoom — Frontend
 
-## Getting Started
+> 🌐 **Live:** https://pulse-room-gold.vercel.app
+> ⚙️ **Backend API:** https://pulseroom-0lny.onrender.com
 
-First, run the development server:
+Next.js 16 frontend for PulseRoom — create a room, paste a YouTube link, and watch together in perfect sync with live chat.
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router, TypeScript) |
+| State | Zustand |
+| HTTP Client | Axios (with cookie support + auto-refresh interceptor) |
+| Real-time | Socket.io-client |
+| Deployment | Vercel |
+
+## Pages
+
+| Route | Description |
+|---|---|
+| `/` | Home — create a room or join via link |
+| `/signup` | Register a new account |
+| `/login` | Sign into your account |
+| `/room/[roomId]` | Watch room — YouTube player, chat, host controls |
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# → http://localhost:3001
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Required Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+NEXT_PUBLIC_API_URL=https://pulseroom-0lny.onrender.com
+NEXT_PUBLIC_WS_URL=https://pulseroom-0lny.onrender.com
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+For local dev, set these in `.env.local`:
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3000
+NEXT_PUBLIC_WS_URL=http://localhost:3000
+```
 
-## Learn More
+## Key Features
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Synchronized playback** — host controls Play / Pause / Seek for all viewers
+- **Drift correction** — every 10s, the app checks for drift and auto-corrects if > 0.7s
+- **Live chat** — real-time chat over the same WebSocket connection
+- **Join via link** — paste a room URL or ID to join as a viewer
+- **Auth persistence** — session restored via HttpOnly cookie on every page load
+- **Muted autoplay** — starts muted to satisfy browser autoplay policies; 🔊 unmute button provided
