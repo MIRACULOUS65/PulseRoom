@@ -8,12 +8,15 @@ const api = axios.create({
   },
 });
 
-// Response interceptor — auto-refresh on 401
+// Response interceptor — auto-refresh on 401, but skip if the request WAS /auth/refresh
+// (prevents infinite loop: AuthProvider calls refresh → gets 401 → interceptor calls refresh → loop)
 api.interceptors.response.use(
   (res) => res,
   async (error) => {
     const originalRequest = error.config;
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    const isRefreshEndpoint = originalRequest?.url?.includes('/auth/refresh');
+
+    if (error.response?.status === 401 && !originalRequest._retry && !isRefreshEndpoint) {
       originalRequest._retry = true;
       try {
         await api.post('/auth/refresh');

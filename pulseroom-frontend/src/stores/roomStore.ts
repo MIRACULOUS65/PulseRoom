@@ -44,7 +44,14 @@ const initialState = {
 export const useRoomStore = create<RoomState>((set) => ({
   ...initialState,
 
-  setRoomState: (state) => set((prev) => ({ ...prev, ...state })),
+  setRoomState: (state) =>
+    set((prev) => {
+      // Strip undefined values so partial updates don't wipe existing state
+      const updates = Object.fromEntries(
+        Object.entries(state).filter(([, v]) => v !== undefined)
+      );
+      return { ...prev, ...updates };
+    }),
 
   addMessage: (msg) =>
     set((prev) => ({

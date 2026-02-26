@@ -13,15 +13,25 @@ export class RoomService {
   ) {}
 
   extractVideoId(url: string): string {
-    const patterns = [
-      /youtube\.com\/watch\?v=([\w-]{11})/,
-      /youtu\.be\/([\w-]{11})/,
-      /youtube\.com\/embed\/([\w-]{11})/,
-    ];
-    for (const pattern of patterns) {
-      const match = url.match(pattern);
-      if (match) return match[1];
-    }
+    // youtu.be short links
+    const shortMatch = url.match(/youtu\.be\/([\.\w-]{11})/);
+    if (shortMatch) return shortMatch[1];
+
+    // youtube.com/shorts/ID
+    const shortsMatch = url.match(/youtube\.com\/shorts\/([\w-]{11})/);
+    if (shortsMatch) return shortsMatch[1];
+
+    // youtube.com/embed/ID
+    const embedMatch = url.match(/youtube\.com\/embed\/([\w-]{11})/);
+    if (embedMatch) return embedMatch[1];
+
+    // youtube.com/watch?v=ID (handles extra params like &t= &list= etc)
+    try {
+      const parsed = new URL(url.startsWith('http') ? url : 'https://' + url);
+      const v = parsed.searchParams.get('v');
+      if (v && /^[\w-]{11}$/.test(v)) return v;
+    } catch {}
+
     throw new BadRequestException('Cannot extract YouTube video ID from URL');
   }
 

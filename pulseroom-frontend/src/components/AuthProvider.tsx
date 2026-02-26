@@ -1,38 +1,36 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import api from '@/lib/api';
 import { useAuthStore } from '@/stores/authStore';
 
 export default function AuthProvider({ children }: { children: React.ReactNode }) {
-  const { setUser, setAccessToken } = useAuthStore();
+  const setUser = useAuthStore((s) => s.setUser);
+  const setAccessToken = useAuthStore((s) => s.setAccessToken);
+  // Ensure this runs exactly once per mount, not on every render
+  const ran = useRef(false);
 
   useEffect(() => {
-    let mounted = true;
+    if (ran.current) return;
+    ran.current = true;
 
     const initAuth = async () => {
       try {
-        // Try to refresh token on initial load, which also provides the user object
+        // Silently try to restore session from HttpOnly cookie
         const res = await api.post('/auth/refresh');
-        if (mounted && res.data?.user) {
+        if (res.data?.user) {
           setUser(res.data.user);
           setAccessToken(res.data.accessToken);
         }
-      } catch (err) {
-        // Not logged in or expired, expected behavior
-        if (mounted) {
-          setUser(null);
-          setAccessToken(null);
-        }
+      } catch {
+        // No valid session — do NOT redirect here, just clear state
+        setUser(null);
+        setAccessToken(null);
       }
     };
 
     initAuth();
-
-    return () => {
-      mounted = false;
-    };
-  }, [setUser, setAccessToken]);
+  }, []); // Empty deps — run once on mount only
 
   return <>{children}</>;
 }

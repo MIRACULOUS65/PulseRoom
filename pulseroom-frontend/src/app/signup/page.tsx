@@ -3,10 +3,11 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import api from '@/lib/api';
+import { useAuthStore } from '@/stores/authStore';
 
 export default function SignupPage() {
   const router = useRouter();
+  const { signup } = useAuthStore();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -21,11 +22,11 @@ export default function SignupPage() {
 
     setLoading(true);
     try {
-      await api.post('/auth/signup', { email, password });
-      await api.post('/auth/login', { email, password });
+      await signup(email, password);
       router.push('/');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Signup failed. Try again.');
+      const msg = err.response?.data?.message;
+      setError(Array.isArray(msg) ? msg[0] : (typeof msg === 'object' ? msg?.message : msg) || 'Signup failed. Try again.');
     } finally {
       setLoading(false);
     }

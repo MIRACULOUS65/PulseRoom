@@ -196,6 +196,7 @@ export class RealtimeGateway implements OnGatewayInit, OnGatewayConnection, OnGa
     const sanitized = text.trim().slice(0, 500); // max 500 chars
     if (!sanitized) return;
 
+    // Broadcast to everyone in the room (including sender so they see their own message)
     this.server.to(roomId).emit('CHAT_BROADCAST', {
       userId: client.userId,
       text: sanitized,

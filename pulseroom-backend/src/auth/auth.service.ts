@@ -37,9 +37,10 @@ export class AuthService {
   }
 
   async login(dto: LoginDto, ip: string) {
-    // Rate limit: max 10 login attempts per IP per 15 min
+    // Rate limit: 50 in dev / 10 in production per IP per 15 min
+    const maxAttempts = process.env.NODE_ENV === 'production' ? 10 : 50;
     const rateLimitKey = `rate:login:${ip}`;
-    const allowed = await this.redis.checkRateLimit(rateLimitKey, 10, 900);
+    const allowed = await this.redis.checkRateLimit(rateLimitKey, maxAttempts, 900);
     if (!allowed) throw new ForbiddenException('Too many login attempts. Try again later.');
 
     const user = await this.prisma.user.findUnique({ where: { email: dto.email } });
