@@ -16,12 +16,12 @@
     "test": "jest"
   },
   "dependencies": {
-    "@nestjs/common": "^11.0.1",
+    "@nestjs/common": "^11.1.17",
     "@nestjs/config": "^4.0.3",
     "@nestjs/core": "^11.0.1",
     "@nestjs/jwt": "^11.0.2",
     "@nestjs/passport": "^11.0.5",
-    "@nestjs/platform-express": "^11.0.1",
+    "@nestjs/platform-express": "^11.1.17",
     "@nestjs/platform-socket.io": "^11.1.14",
     "@nestjs/terminus": "^11.1.1",
     "@nestjs/websockets": "^11.1.14",
